@@ -43,3 +43,12 @@ anova_results <- anova_results[order(anova_results$PValue), ]
 
 knitr::kable(anova_results, digits = 6, row.names = FALSE,
              caption = "表 2：各血球族群在不同基因型間之 One-way ANOVA 與 FDR 檢定結果")
+```
+
+## 3. 視覺化分析結果 (Heatmap & PCA)
+
+### 熱圖 (Heatmap)
+![Zebrafish WKM Heatmap](results/zebrafish_WKM_heatmap.png)
+
+### 主成分分析 (PCA)
+![Zebrafish WKM PCA](results/zebrafish_WKM_PCA.png)
