@@ -75,17 +75,17 @@ heatmap.2(mat_scaled, col = col.pan, Rowv = TRUE, scale = "none",
 
 
 # 6. 重現 PCA（以樣本為列做主成分分析）
-pca_res <- prcomp(t(mat), scale. = TRUE)
+pca_res <- prcomp(t(wkm_data), scale. = TRUE)
 plot(
   pca_res$x[, 1], pca_res$x[, 2],
   col = as.factor(groups),
   pch = 19,
+  cex = 1.8,
   xlab = paste0("PC1 (", round(summary(pca_res)$importance[2, 1] * 100, 1), "%)"),
   ylab = paste0("PC2 (", round(summary(pca_res)$importance[2, 2] * 100, 1), "%)"),
   main = "Zebrafish WKM PCA"
 )
-legend("topright", legend = unique(groups), col = 1:length(unique(groups)), pch = 19, cex = 0.8)
-
+legend("topright", legend = levels(as.factor(groups)), col = 1:length(unique(groups)), pch = 19, cex = 0.8)
 
 ```
 ## 3. 主要視覺化結果 (Key Figures)
