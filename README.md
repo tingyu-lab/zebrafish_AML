@@ -31,13 +31,28 @@
 | Precursors | 0.000000 | 0.000001 | 族群比例在各基因型間具高度顯著差異 |
 | Lymphocytes | 0.008616 | 0.013209 | 族群比例在各基因型間具顯著差異 |
 | Erythrocytes | 0.009907 | 0.013209 | 族群比例在各基因型間具顯著差異 |
+### R 程式碼 (分析腳本)
+
+```r
+library(gplots)
+
+# 讀取整理好的 WKM 血球百分比數據
+wkm_data <- read.csv("data/zebrafish_WKM_data.csv", row.names = 1, check.names = FALSE)
+
+# 定義實驗分組並進行 One-way ANOVA 統計檢定
+groups <- c(rep("Control", 8), "9a_only", rep("NRAS_only", 5), rep("9a+NRAS_AML", 6))
+
+anova_results <- data.frame(
+  Cell_Population = rownames(wkm_data),
+  PValue = apply(wkm_data, 1, function(x) summary(aov(x ~ factor(groups)))[[1]][["Pr(>F)"]][1])
+)
+anova_results$FDR <- p.adjust(anova_results$PValue, method = "BH")
+anova_results <- anova_results[order(anova_results$PValue), ]
+
+print(anova_results)
+```
 
 - **核心 R 邏輯摘要（完整程式見 `analysis.R` 與 `report.Rmd`）**
-  - 讀取矩陣：`wkm_data <- read.csv("data/zebrafish_WKM_data.csv", row.names = 1, check.names = FALSE)`
-  - 定義分組：`groups <- c(rep("Control", 8), "9a_only", rep("NRAS_only", 5), rep("9a+NRAS_AML", 6))`
-  - 逐列檢定：`summary(aov(x ~ factor(groups)))[[1]][["Pr(>F)"]][1]`
-  - 多重校正：`p.adjust(anova_results$PValue, method = "BH")`
-
 ## 3. 主要視覺化結果 (Key Figures)
 以下圖表呈現各樣本與基因型在 WKM 四大血球族群上的分群結構與降維分布（完整互動式報告與表 1 明細請見 GitHub Pages）：
 
