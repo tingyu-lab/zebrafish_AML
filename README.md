@@ -64,15 +64,15 @@ anova_results <- anova_results[order(anova_results$PValue), ]
 print(anova_results, row.names = FALSE)
 
 # 5. 重現 Heatmap
-mat <- as.matrix(wkm_data)
-heatmap.2(
-  mat,
-  trace = "none",
-  scale = "row",
-  dendrogram = "both",
-  margins = c(8, 10),
-  main = "Zebrafish WKM Heatmap"
-)
+mat_ordered <- as.matrix(wkm_data[anova_results$Cell_Population, ])
+mat_scaled <- t(scale(t(mat_ordered)))
+
+col.pan <- colorpanel(100, "blue", "white", "red")
+heatmap.2(mat_scaled, col = col.pan, Rowv = TRUE, scale = "none",
+          trace = "none", dendrogram = "both", cexRow = 1.2, cexCol = 1.0,
+          density.info = "none", margin = c(10, 11), lhei = c(2, 8), lwid = c(2, 6),
+          main = "Zebrafish WKM Cell Populations (Lints et al., 2024)")
+
 
 # 6. 重現 PCA（以樣本為列做主成分分析）
 pca_res <- prcomp(t(mat), scale. = TRUE)
@@ -85,6 +85,8 @@ plot(
   main = "Zebrafish WKM PCA"
 )
 legend("topright", legend = unique(groups), col = 1:length(unique(groups)), pch = 19, cex = 0.8)
+
+
 ```
 ## 3. 主要視覺化結果 (Key Figures)
 以下圖表呈現各樣本與基因型在 WKM 四大血球族群上的分群結構與降維分布（完整互動式報告與表 1 明細請見 [GitHub Pages](https://tingyu-lab.github.io/zebrafish_AML/)）：
