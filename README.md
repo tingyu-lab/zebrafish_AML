@@ -50,6 +50,8 @@ wkm_data  <- read.csv(csv_path, row.names = 1, check.names = FALSE)
 # 3. 依樣本數建立分組並做防呆檢查（避免順序/長度錯位導致結果不同）
 groups <- c(rep("Control", 8), "9a_only", rep("NRAS_only", 5), rep("9a+NRAS_AML", 6))
 stopifnot(ncol(wkm_data) == length(groups))
+groups <- c(rep("Control", 8), "9a_only", rep("NRAS_only", 5), rep("9a+NRAS_AML", 6))
+stopifnot(ncol(wkm_data) == length(groups))
 
 # 4. One-way ANOVA + BH FDR 校正
 anova_results <- data.frame(
